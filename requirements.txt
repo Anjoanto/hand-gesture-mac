@@ -1,0 +1,8 @@
+# MediaPipe 0.10.9 is the newest 0.10.x build that still has the Hands
+# solution (mp.solutions.hands), does not pull in JAX, and ships an
+# Intel macOS wheel. Newer MediaPipe removed that API.
+mediapipe==0.10.9
+opencv-contrib-python==4.10.0.84
+numpy==1.26.4
+protobuf>=3.20.3,<4
+pyobjc-framework-Quartz==10.3.2
