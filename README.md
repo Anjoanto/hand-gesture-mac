@@ -2,7 +2,7 @@
 
 Move the pointer, click, drag, and scroll by showing one hand to the Mac’s camera.
 
-The preview is mirrored, so your hand and the pointer move the same way. A box in the middle of the picture is the live area: that patch of the frame maps onto the whole screen, so your hand can stay near the center.
+The preview is mirrored, so your hand and the pointer move the same way. Two boxes are drawn on it. Keep your hand inside the gray one so the tracker can see it clearly. The yellow box is the live area: that patch of the frame maps onto the whole screen, so your hand can stay near the center.
 
 ## Setup
 
@@ -49,7 +49,8 @@ Everything you are likely to change sits at the top of `hand_control.py`.
 | Setting | Effect |
 | --- | --- |
 | `SENSITIVITY` | Higher means less hand travel covers the screen |
-| `SMOOTHING` | Lower is steadier and a little laggier. Higher follows the finger more tightly |
+| `SMOOTHING` | Lower is steadier while your hand is still. A quick move still follows |
+| `MODEL_COMPLEXITY` | `1` tracks more accurately. Set it to `0` if the fps number on the preview drops into the teens |
 | `PINCH_RATIO` | Higher fires a pinch from farther apart. Lower demands a tighter pinch |
 | `DRAG_HOLD` | How long a still pinch must last before it becomes a drag |
 | `DRAG_SLOP` | How far a pinch can move, in points, before it becomes a drag |
@@ -59,6 +60,12 @@ Everything you are likely to change sits at the top of `hand_control.py`.
 | `ZONE_WIDTH`, `ZONE_HEIGHT`, `ZONE_CENTER_X`, `ZONE_CENTER_Y` | Shape and place of the live area |
 | `MODEL_COMPLEXITY` | `0` is lighter. `1` tracks a little more steadily |
 | `MIRROR` | Turn off if you want the raw camera view |
+
+## Accuracy
+
+The preview prints `L`, `R`, the index-finger angle, and fps. `L` and `R` are the live pinch distances. A straight index finger reads near 170 degrees, and a curled one falls under 110.
+
+If the pointer still jitters, lower `SMOOTHING`. If pinches do not register, raise `PINCH_RATIO` until `L` drops under it when you pinch. Face a light, and keep the whole hand inside the gray box.
 
 ## Notes
 
